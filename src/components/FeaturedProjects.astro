@@ -18,10 +18,25 @@ const stackIconSrc = (technology: string) => {
         <span class="section-index">03 / Projects</span>
         <h2 id="projects-title">What I've built.</h2>
       </div>
+      <div class="project-carousel-dock" role="group" aria-label="Project navigation">
+        <button type="button" data-projects-previous aria-label="Previous project" aria-controls="project-carousel-track" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+          <span>Previous</span>
+        </button>
+        <button type="button" data-projects-next aria-label="Next project" aria-controls="project-carousel-track">
+          <span>Next</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+        </button>
+        <div class="project-carousel-meter" aria-live="polite">
+          <span class="project-carousel-status project-carousel-status--desktop" data-projects-range>Showing 1–2 of {projects.length}</span>
+          <span class="project-carousel-status project-carousel-status--mobile"><span data-projects-current>1</span> of {projects.length}</span>
+          <span class="project-carousel-progress" aria-hidden="true"><span data-projects-progress></span></span>
+        </div>
+      </div>
     </div>
 
     <div class="project-carousel-shell">
-      <div class="project-card-grid project-card-grid--scroll" data-projects-track>
+      <div class="project-card-grid project-card-grid--scroll" id="project-carousel-track" data-projects-track>
         {projects.map((project) => {
           const media = project.media?.[0];
           const visibleTechnologies = project.stack.slice(0, 3);
@@ -98,21 +113,6 @@ const stackIconSrc = (technology: string) => {
         })}
       </div>
 
-      <div class="project-carousel-dock reveal" data-motion="fade-up" aria-label="Project navigation">
-        <button type="button" data-projects-previous aria-label="Previous project" disabled>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
-          <span>Previous</span>
-        </button>
-        <button type="button" data-projects-next aria-label="Next project">
-          <span>Next</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
-        </button>
-        <div class="project-carousel-meter" aria-live="polite">
-          <span class="project-carousel-status project-carousel-status--desktop" data-projects-range>Showing 1–2 of {projects.length}</span>
-          <span class="project-carousel-status project-carousel-status--mobile"><span data-projects-current>01</span> / {String(projects.length).padStart(2, "0")}</span>
-          <span class="project-carousel-progress" aria-hidden="true"><span data-projects-progress></span></span>
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -143,7 +143,7 @@ const stackIconSrc = (technology: string) => {
     const maxStartIndex = Math.max(1, cards.length - visibleCount);
     if (previous) previous.disabled = atStart;
     if (next) next.disabled = atEnd;
-    if (currentStatus) currentStatus.textContent = String(index + 1).padStart(2, "0");
+    if (currentStatus) currentStatus.textContent = String(index + 1);
     if (currentRange) currentRange.textContent = `Showing ${index + 1}–${visibleEnd} of ${cards.length}`;
     if (progress) progress.style.width = `${cards.length > 1 ? (index / maxStartIndex) * 100 : 100}%`;
   };

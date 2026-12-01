@@ -45,10 +45,15 @@ const stackIconSrc = (technology: string) => {
           <p>{project.description}</p>
         </div>
       </div>
-      <div class="project-detail-actions">
-        <ul class="project-stack project-stack--with-icons" aria-label={`${project.title} technologies`}>
-          {project.stack.map((technology) => <li><img class="project-tech-icon" src={stackIconSrc(technology)} alt="" width="22" height="22" loading="lazy" decoding="async" /><span>{technology}</span></li>)}
-        </ul>
+      {heroMedia && (
+        <div class:list={["project-detail-cover", heroMedia.type === "video" && "project-detail-cover--video", heroMedia.fullSrc && "project-detail-cover--top", heroMedia.src.includes("logo.jpg") && "project-detail-cover--logo"]}>
+          {heroMedia.type === "video" ? (
+            <video src={mediaSrc(heroMedia.src)} poster={heroMedia.poster && mediaSrc(heroMedia.poster)} aria-label={heroMedia.alt} controls muted playsinline preload="none">Your browser does not support the video tag.</video>
+          ) : <img src={mediaSrc(heroMedia.previewSrc ?? heroMedia.src)} alt={heroMedia.alt} width="1440" height="900" decoding="async" />}
+        </div>
+      )}
+      {project.confidentialityNote && <p class="project-confidentiality">{project.confidentialityNote}</p>}
+      {(project.github || project.live) && (
         <div class="project-detail-links">
           {project.github && (
             <a class="project-detail-link project-detail-link--github" href={project.github} target="_blank" rel="noreferrer" aria-label={`View ${project.title} source code on GitHub`}>
@@ -57,23 +62,22 @@ const stackIconSrc = (technology: string) => {
             </a>
           )}
           {project.live && (
-            <a class="project-detail-link project-detail-link--live" href={project.live} target="_blank" rel="noreferrer" aria-label={`Open ${project.title} live website`}>
+            <a class="project-detail-link project-detail-link--live" href={project.live} target="_blank" rel="noreferrer" aria-describedby={project.liveRequiresSignIn ? "project-demo-note" : undefined}>
               <svg class="project-detail-link-icon project-detail-link-icon--live" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="1.5"></rect><path d="M8 20h8M12 16.5V20"></path></svg>
               <span>Live demo</span>
             </a>
           )}
-        </div>
-      </div>
-      {project.confidentialityNote && <aside class="project-confidentiality"><strong>Privacy note</strong><p>{project.confidentialityNote}</p></aside>}
-      {heroMedia && (
-        <div class:list={["project-detail-cover", heroMedia.type === "video" && "project-detail-cover--video", heroMedia.fullSrc && "project-detail-cover--top", heroMedia.src.includes("logo.jpg") && "project-detail-cover--logo"]}>
-          {heroMedia.type === "video" ? (
-            <video src={mediaSrc(heroMedia.src)} poster={heroMedia.poster && mediaSrc(heroMedia.poster)} aria-label={heroMedia.alt} controls muted playsinline preload="none">Your browser does not support the video tag.</video>
-          ) : <img src={mediaSrc(heroMedia.previewSrc ?? heroMedia.src)} alt={heroMedia.alt} width="1440" height="900" decoding="async" />}
+          {project.liveRequiresSignIn && <span class="project-demo-note" id="project-demo-note">Sign-in required</span>}
         </div>
       )}
     </section>
 
+    {project.role && (
+      <section class="case-study-section shell" aria-labelledby="project-role-title">
+        <div class="case-study-heading"><h2 id="project-role-title">My role</h2></div>
+        <p class="project-role-copy">{project.role}</p>
+      </section>
+    )}
 
     {project.features.length > 0 && <section class="case-study-section shell" aria-labelledby="features-title">
       <div class="case-study-heading"><h2 id="features-title">Features</h2></div>
@@ -142,6 +146,13 @@ const stackIconSrc = (technology: string) => {
         </div>
       </section>
     )}
+
+    <section class="case-study-section shell" aria-labelledby="project-stack-title">
+      <div class="case-study-heading"><h2 id="project-stack-title">Technologies</h2></div>
+      <ul class="project-stack project-stack--with-icons project-detail-stack">
+        {project.stack.map((technology) => <li><img class="project-tech-icon" src={stackIconSrc(technology)} alt="" width="22" height="22" loading="lazy" decoding="async" /><span>{technology}</span></li>)}
+      </ul>
+    </section>
 
     <nav class="next-project-navigation shell" aria-label="Other projects">
       <a class="next-project-link next-project-link--previous" href={`${baseUrl}projects/${previousProject.slug}/`}>

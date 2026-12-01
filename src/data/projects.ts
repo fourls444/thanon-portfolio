@@ -29,10 +29,12 @@ export type Project = {
     description: string;
   }>;
   confidentialityNote?: string;
+  role?: string;
   media?: ProjectMedia[];
   stack: string[];
   github?: string;
   live?: string;
+  liveRequiresSignIn?: boolean;
   previews?: ProjectPreview[];
 };
 
@@ -302,6 +304,7 @@ const projectEntries: Project[] = [
     stack: ["Next.js", "React", "TypeScript", "Supabase", "Drizzle ORM"],
     github: "https://github.com/fourls444/togetherspace",
     live: "https://togetherspace.vercel.app",
+    liveRequiresSignIn: true,
   },
   {
     slug: "flutter-pokedex",
@@ -310,7 +313,7 @@ const projectEntries: Project[] = [
     category: "Academic Project",
     projectType: "Mobile",
     description:
-      "A hands-on Flutter project built to practice mobile app basics. It includes Pokémon search, type filters, details, API data, and admin tools.",
+      "A Flutter app for searching and filtering Pokémon, viewing base stats, and managing records through a REST API.",
     features: [
       {
         title: "Search by name or number",
@@ -350,7 +353,7 @@ const projectEntries: Project[] = [
     category: "Academic Project",
     projectType: "Web",
     description:
-      "Started as a coursework project and developed further into a more complete Python app for identifying Thai university logos, with image upload, cropping, ranked suggestions, and answer review.",
+      "A Python app that ranks likely matches for Thai university logos. It extends a coursework project with image cropping and a workflow for reviewing corrections.",
     features: [
       {
         title: "Image search",
@@ -437,7 +440,7 @@ const projectEntries: Project[] = [
     category: "Personal Project",
     projectType: "Web",
     description:
-      "A health data dashboard extended from coursework into a more complete project. Choose a year or region, compare areas, and explore data through simple charts and tables.",
+      "A dashboard for comparing Thai health data across provinces, regions, and years. It builds on coursework with trend charts, data quality checks, and CSV exports.",
     features: [
       {
         title: "Health data overview",
@@ -487,7 +490,7 @@ const projectEntries: Project[] = [
   },
   {
     slug: "line-developer",
-    title: "LINE Developer",
+    title: "LINE Chatbot & LIFF Workshop",
     year: 2023,
     category: "Academic Project",
     projectType: "LINE Development",
@@ -504,7 +507,7 @@ const projectEntries: Project[] = [
       },
       {
         title: "Product and order flow",
-        description: "Shows products and coupons, accepts an order confirmation, and sends a LINE Notify alert.",
+        description: "The workshop demo showed products, coupons, and order confirmation. It used LINE Notify for alerts before the service was discontinued.",
       },
       {
         title: "LIFF tools",
@@ -544,9 +547,11 @@ const projectEntries: Project[] = [
     category: "Co-operative Education",
     projectType: "Web",
     description:
-      "My contributions to a team internship project, including public and member-facing pages, news management, website settings, policy tools, and related backend API work.",
+      "A website and back-office system for public information, member services, and content management.",
+    role:
+      "I built and improved public and member-facing pages, worked on news publishing and policy management in the back office, and connected website content to backend APIs as part of the internship team.",
     confidentialityNote:
-      "Some content is blurred for privacy, including organization names, logos, identifying images, and policy and project details. Descriptions summarize the pages and features I developed or improved within the team project.",
+      "Organization names, logos, identifying images, and confidential policy details are blurred in the screenshots.",
     features: [
       {
         title: "Public and member pages",
