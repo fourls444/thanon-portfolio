@@ -13,8 +13,7 @@ export type ProjectMedia = {
     | "Frontend"
     | "Public Website"
     | "Member Portal"
-    | "Back Office"
-    | "Storefront";
+    | "Back Office";
 };
 
 export type Project = {
@@ -74,101 +73,6 @@ const internshipMedia: ProjectMedia[] = [
 ];
 
 const projectEntries: Project[] = [
-  {
-    slug: "crystal-dreams",
-    title: "Crystal Dreams",
-    year: 2026,
-    category: "Freelance Project",
-    projectType: "Web",
-    description:
-      "A full-stack e-commerce application for a retail client, covering product browsing, checkout, payment confirmation, delivery tracking, inventory, reviews, and admin operations.",
-    media: [
-      {
-        type: "image",
-        src: "images/projects/crystal-dreams/cover.png",
-        alt: "Crystal Dreams storefront banner introducing the pillow brand",
-        label: "Crystal Dreams Storefront",
-        description: "Live storefront home page and brand banner.",
-        group: "Storefront",
-      },
-      {
-        type: "image",
-        src: "images/projects/crystal-dreams/storefront-full.png",
-        fullSrc: "images/projects/crystal-dreams/storefront-full.png",
-        alt: "Full Crystal Dreams storefront home page from header to footer",
-        label: "Storefront · Full Home Page",
-        description: "Full-page capture covering the campaign banner, product catalogue, sample reviews, and footer.",
-        group: "Storefront",
-      },
-      {
-        type: "image",
-        src: "images/projects/crystal-dreams/backoffice-dashboard.png",
-        fullSrc: "images/projects/crystal-dreams/backoffice-dashboard.png",
-        alt: "Crystal Dreams Back Office dashboard with order rows blurred for privacy",
-        label: "Back Office · Dashboard",
-        description: "Sales, order, and inventory overview using sample data. Order rows are blurred for privacy.",
-        group: "Back Office",
-      },
-      {
-        type: "image",
-        src: "images/projects/crystal-dreams/backoffice-orders.png",
-        fullSrc: "images/projects/crystal-dreams/backoffice-orders.png",
-        alt: "Crystal Dreams Back Office orders page with customer and order data blurred",
-        label: "Back Office · Orders & Payments",
-        description: "Order and payment management screen. Customer and order data are blurred for privacy.",
-        group: "Back Office",
-      },
-      {
-        type: "image",
-        src: "images/projects/crystal-dreams/backoffice-products.png",
-        fullSrc: "images/projects/crystal-dreams/backoffice-products.png",
-        alt: "Crystal Dreams Back Office product and inventory management page",
-        label: "Back Office · Products & Inventory",
-        description: "Product visibility, pricing, stock, ordering, and catalogue management using sample inventory data.",
-        group: "Back Office",
-      },
-      {
-        type: "image",
-        src: "images/projects/crystal-dreams/backoffice-reviews.png",
-        fullSrc: "images/projects/crystal-dreams/backoffice-reviews.png",
-        alt: "Crystal Dreams Back Office review management page with review rows blurred",
-        label: "Back Office · Reviews",
-        description: "Review moderation and visibility controls. Review entries are sample data and are blurred for privacy.",
-        group: "Back Office",
-      },
-      {
-        type: "image",
-        src: "images/projects/crystal-dreams/backoffice-settings.png",
-        fullSrc: "images/projects/crystal-dreams/backoffice-settings.png",
-        alt: "Crystal Dreams Back Office system settings page with configuration values blurred",
-        label: "Back Office · System Settings",
-        description: "Homepage banners, payments, cash on delivery, and footer settings. Configuration values are blurred.",
-        group: "Back Office",
-      },
-    ],
-    confidentialityNote:
-      "Some storefront and Back Office records shown in these captures use sample data. Customer-related rows and configuration values are blurred or redacted for privacy.",
-    features: [
-      {
-        title: "Shopping and orders",
-        description: "Browse products, manage a cart, create orders, and follow delivery status.",
-      },
-      {
-        title: "Payment flows",
-        description: "Supports PromptPay slip payment and Beam payment integration for checkout.",
-      },
-      {
-        title: "Operations",
-        description: "Provides inventory, product, order, review, and settings workflows for administrators.",
-      },
-      {
-        title: "Full-stack implementation",
-        description: "Uses Next.js API routes and Supabase-backed PostgreSQL data access with Drizzle ORM.",
-      },
-    ],
-    stack: ["Next.js", "React", "TypeScript", "Supabase", "Drizzle ORM", "PostgreSQL"],
-    github: "https://github.com/fourls444/crystaldreams",
-  },
   {
     slug: "together-space",
     title: "TogetherSpace",
@@ -585,7 +489,7 @@ const projectEntries: Project[] = [
   },
 ];
 
-const featuredOrder = ["internship-project", "crystal-dreams", "together-space", "flutter-pokedex", "university-logo-recognition", "thai-health-analytics", "line-developer"];
+const featuredOrder = ["internship-project", "together-space", "flutter-pokedex", "university-logo-recognition", "thai-health-analytics", "line-developer"];
 
 export const projects = projectEntries.map((project) => ({
   ...project,
